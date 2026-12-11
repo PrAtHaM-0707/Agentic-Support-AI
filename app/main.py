@@ -23,11 +23,14 @@ async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     from sqlalchemy import text
 
-    with engine.begin() as conn:
-        conn.execute(
-            text("ALTER TABLE tickets ADD COLUMN IF NOT EXISTS action VARCHAR")
-        )
-        conn.execute(text("ALTER TABLE tickets ADD COLUMN IF NOT EXISTS response TEXT"))
+    if engine.dialect.name == "postgresql":
+        with engine.begin() as conn:
+            conn.execute(
+                text("ALTER TABLE tickets ADD COLUMN IF NOT EXISTS action VARCHAR")
+            )
+            conn.execute(
+                text("ALTER TABLE tickets ADD COLUMN IF NOT EXISTS response TEXT")
+            )
 
     # Initialize knowledge base with support documents
     app_logger.info("📚 Initializing knowledge base...")
