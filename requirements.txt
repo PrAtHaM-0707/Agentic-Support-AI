@@ -24,7 +24,7 @@ langchain-community
 groq
 
 # RAG & Embeddings
-sentence-transformers
+fastembed
 qdrant-client
 
 # Utilities

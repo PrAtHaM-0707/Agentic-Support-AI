@@ -18,14 +18,28 @@ else:
 
 
 encoder = None
+EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "fastembed").lower()
+
+
+class _FastEmbedWrapper:
+    def __init__(self, model_name: str = "BAAI/bge-small-en-v1.5"):
+        from fastembed import TextEmbedding
+
+        self._model = TextEmbedding(model_name=model_name)
+
+    def encode(self, text: str):
+        return next(iter(self._model.embed([text])))
 
 
 def get_encoder():
     global encoder
     if encoder is None:
-        from sentence_transformers import SentenceTransformer
+        if EMBEDDING_PROVIDER == "sentence-transformers":
+            from sentence_transformers import SentenceTransformer
 
-        encoder = SentenceTransformer("all-MiniLM-L6-v2")
+            encoder = SentenceTransformer("all-MiniLM-L6-v2")
+        else:
+            encoder = _FastEmbedWrapper()
     return encoder
 
 
