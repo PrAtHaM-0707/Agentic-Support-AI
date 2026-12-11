@@ -13,6 +13,8 @@ class Ticket(Base):
     category = Column(String)
     priority = Column(String)
     sentiment = Column(String)
+    action = Column(String, nullable=True)
+    response = Column(Text, nullable=True)
     ai_confidence = Column(Integer)
 
     created_at = Column(DateTime(timezone=True), server_default=func.now())

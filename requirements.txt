@@ -8,7 +8,7 @@ python-dotenv
 # Auth & Security
 python-jose
 passlib
-bcrypt==3.2.2
+bcrypt
 
 # Database
 sqlalchemy

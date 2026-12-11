@@ -45,7 +45,7 @@ def analyze_ticket(text: str, use_rag: bool = True) -> dict:
         prompt = f"Context from knowledge base:\n{context}\n\nTicket:\n{text}"
 
     completion = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": prompt},

@@ -62,8 +62,6 @@ async def create_ticket(
     db.commit()
     db.refresh(ticket)
 
-    background_tasks.add_task(process_ticket_async, ticket.id, data.content, db)
-
     app_logger.info(f"\n{'='*50}\n🎫 NEW TICKET RECEIVED\n{'='*50}")
     app_logger.info(f"Prompt: '{data.content}'")
     app_logger.info("Starting Agentic Workflow...")
@@ -88,6 +86,8 @@ async def create_ticket(
     ticket.category = analysis.get("category")
     ticket.priority = analysis.get("urgency")
     ticket.sentiment = analysis.get("sentiment")
+    ticket.action = action
+    ticket.response = response
 
     if evaluation and "quality" in evaluation:
         quality = evaluation["quality"]
@@ -118,6 +118,42 @@ async def create_ticket(
             "sentiment": ticket.sentiment,
             "ai_confidence": ticket.ai_confidence,
         },
+    }
+
+
+@router.get("/")
+def list_tickets(
+    skip: int = 0,
+    limit: int = 12,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """List current user's tickets with pagination"""
+    query = (
+        db.query(Ticket)
+        .filter(Ticket.user_id == current_user.id)
+        .order_by(Ticket.created_at.desc())
+    )
+    total = query.count()
+    items = query.offset(skip).limit(limit).all()
+
+    return {
+        "items": [
+            {
+                "id": t.id,
+                "content": t.content,
+                "response": t.response,
+                "action": t.action,
+                "category": t.category,
+                "priority": t.priority,
+                "sentiment": t.sentiment,
+                "ai_confidence": t.ai_confidence,
+                "created_at": t.created_at,
+            }
+            for t in items
+        ],
+        "total": total,
+        "has_more": skip + len(items) < total,
     }
 
 

@@ -54,7 +54,7 @@ def generate_response(
     app_logger.info("\n" + "-"*40 + "\n[LLM Request] Raw Prompt:\n" + prompt + "\n" + "-"*40)
 
     completion = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": prompt},
@@ -92,7 +92,7 @@ Only include tools that are clearly necessary based on the ticket.
 """
 
     tool_decision = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {
                 "role": "system",
