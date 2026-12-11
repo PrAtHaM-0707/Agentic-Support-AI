@@ -85,6 +85,7 @@ The system consists of several key components:
    The knowledge base is initialized automatically on startup, but you can run it manually:
    ```python
    from app.core.init_kb import initialize_knowledge_base
+
    initialize_knowledge_base()
    ```
 
@@ -117,17 +118,18 @@ The system consists of several key components:
 import requests
 
 # Login
-response = requests.post("http://localhost:8000/auth/login", json={
-    "email": "user@example.com",
-    "password": "password"
-})
+response = requests.post(
+    "http://localhost:8000/auth/login",
+    json={"email": "user@example.com", "password": "password"},
+)
 token = response.json()["access_token"]
 
 # Create ticket
 headers = {"Authorization": f"Bearer {token}"}
-response = requests.post("http://localhost:8000/tickets/", 
+response = requests.post(
+    "http://localhost:8000/tickets/",
     json={"content": "I can't access my account"},
-    headers=headers
+    headers=headers,
 )
 print(response.json())
 ```

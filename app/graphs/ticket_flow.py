@@ -41,7 +41,9 @@ def analyzer_node(state: TicketState):
     analysis_str = analyze_ticket(state["content"], use_rag=True)
     try:
         analysis = json.loads(analysis_str)
-        app_logger.info(f"   -> Result: Category={analysis.get('category')}, Urgency={analysis.get('urgency')}, Sentiment={analysis.get('sentiment')}")
+        app_logger.info(
+            f"   -> Result: Category={analysis.get('category')}, Urgency={analysis.get('urgency')}, Sentiment={analysis.get('sentiment')}"
+        )
     except Exception:
         analysis = {"category": "other", "error": "analysis parse failed"}
     app_logger.info(f"   -> ⏱️ Analyzer completed in {time.time() - start_time:.2f}s")
@@ -72,7 +74,9 @@ def supervisor_node(state: TicketState):
 def retrieval_node(state: TicketState):
     """Fetch relevant knowledge base context"""
     start_time = time.time()
-    app_logger.info("🤖 [Node: Retriever] Searching Qdrant Vector Database for knowledge...")
+    app_logger.info(
+        "🤖 [Node: Retriever] Searching Qdrant Vector Database for knowledge..."
+    )
     context = retrieve_context(state["content"], top_k=3)
     app_logger.info(f"   -> ⏱️ Retriever completed in {time.time() - start_time:.2f}s")
     return {"context": context}
@@ -88,13 +92,17 @@ def decision_node(state: TicketState):
 
     if escalation.get("should_escalate"):
         app_logger.info("   -> Decision: ESCALATE TO HUMAN")
-        app_logger.info(f"   -> ⏱️ Decision completed in {time.time() - start_time:.2f}s")
+        app_logger.info(
+            f"   -> ⏱️ Decision completed in {time.time() - start_time:.2f}s"
+        )
         return {"action": "escalate", "final_decision": "human_escalation"}
 
     plan = state.get("plan", {})
     if should_use_tools(plan):
         app_logger.info("   -> Decision: EXECUTE TOOLS")
-        app_logger.info(f"   -> ⏱️ Decision completed in {time.time() - start_time:.2f}s")
+        app_logger.info(
+            f"   -> ⏱️ Decision completed in {time.time() - start_time:.2f}s"
+        )
         return {"action": "use_tools"}
 
     # Fallback to simple decision
@@ -102,11 +110,15 @@ def decision_node(state: TicketState):
         decision = json.loads(decide_action(state["analysis"]))
         action = decision.get("action", "auto_resolve")
         app_logger.info(f"   -> Decision: {action.upper()}")
-        app_logger.info(f"   -> ⏱️ Decision completed in {time.time() - start_time:.2f}s")
+        app_logger.info(
+            f"   -> ⏱️ Decision completed in {time.time() - start_time:.2f}s"
+        )
         return {"action": action}
     except Exception:
         app_logger.info("   -> Decision: AUTO RESOLVE")
-        app_logger.info(f"   -> ⏱️ Decision completed in {time.time() - start_time:.2f}s")
+        app_logger.info(
+            f"   -> ⏱️ Decision completed in {time.time() - start_time:.2f}s"
+        )
         return {"action": "auto_resolve"}
 
 
@@ -116,7 +128,9 @@ def tool_execution_node(state: TicketState):
     app_logger.info("🤖 [Node: Tool Execution] Calling necessary external APIs...")
     result = generate_with_tools(state["content"], state["analysis"])
     app_logger.info(f"   -> Tools used: {result['tools_used']}")
-    app_logger.info(f"   -> ⏱️ Tool Execution completed in {time.time() - start_time:.2f}s")
+    app_logger.info(
+        f"   -> ⏱️ Tool Execution completed in {time.time() - start_time:.2f}s"
+    )
     return {
         "response": result["response"],
         "tools_used": result["tools_used"],
@@ -154,7 +168,9 @@ def evaluation_node(state: TicketState):
         "overall_pass": quality.get("passes", False)
         and guardrails.get("passed", False),
     }
-    app_logger.info(f"   -> Passed Quality: {quality.get('passes', False)}, Passed Guardrails: {guardrails.get('passed', False)}")
+    app_logger.info(
+        f"   -> Passed Quality: {quality.get('passes', False)}, Passed Guardrails: {guardrails.get('passed', False)}"
+    )
     app_logger.info(f"   -> ⏱️ Evaluator completed in {time.time() - start_time:.2f}s")
     return {"evaluation": evaluation}
 
@@ -177,7 +193,7 @@ def reflection_node(state: TicketState):
     final_decision = "approve" if reflection.get("approve", False) else "iterate"
     app_logger.info(f"   -> Reflection Decision: {final_decision.upper()}")
     app_logger.info(f"   -> ⏱️ Reflection completed in {time.time() - start_time:.2f}s")
-    
+
     return {
         "reflection": reflection,
         "final_decision": final_decision,
@@ -188,7 +204,9 @@ def iteration_node(state: TicketState):
     """Prepare for next iteration: increment counter + re-analyze"""
     start_time = time.time()
     new_count = state.get("iteration_count", 0) + 1
-    app_logger.info(f"🤖 [Node: Iteration] Triggering iteration #{new_count} to fix response...")
+    app_logger.info(
+        f"🤖 [Node: Iteration] Triggering iteration #{new_count} to fix response..."
+    )
 
     reason = state.get("reflection", {}).get("reason", "No reason provided")
     enhanced_content = f"{state['content']}\n\nPrevious attempt feedback: {reason}"

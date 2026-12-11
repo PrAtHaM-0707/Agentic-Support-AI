@@ -19,10 +19,12 @@ else:
 
 encoder = None
 
+
 def get_encoder():
     global encoder
     if encoder is None:
         from sentence_transformers import SentenceTransformer
+
         encoder = SentenceTransformer("all-MiniLM-L6-v2")
     return encoder
 

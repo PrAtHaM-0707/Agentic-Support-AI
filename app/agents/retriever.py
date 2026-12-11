@@ -1,4 +1,3 @@
-
 from app.core.qdrant_client import search_knowledge_base
 
 

@@ -52,7 +52,9 @@ def generate_response(
 
     prompt = "\n".join(prompt_parts)
 
-    app_logger.info("\n" + "-"*40 + "\n[LLM Request] Raw Prompt:\n" + prompt + "\n" + "-"*40)
+    app_logger.info(
+        "\n" + "-" * 40 + "\n[LLM Request] Raw Prompt:\n" + prompt + "\n" + "-" * 40
+    )
 
     completion = client.chat.completions.create(
         model="openai/gpt-oss-120b",
@@ -63,10 +65,17 @@ def generate_response(
         temperature=0.45,
         max_tokens=350,
     )
-    
+
     response_text = completion.choices[0].message.content.strip()
-    app_logger.info("\n" + "-"*40 + "\n[LLM Response] Raw Output:\n" + response_text + "\n" + "-"*40)
-    
+    app_logger.info(
+        "\n"
+        + "-" * 40
+        + "\n[LLM Response] Raw Output:\n"
+        + response_text
+        + "\n"
+        + "-" * 40
+    )
+
     return response_text
 
 

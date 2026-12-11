@@ -3,7 +3,6 @@ LangChain integration for conversation memory and chains
 """
 
 
-
 class TicketMemoryManager:
     """Manage conversation history for tickets using simple in-memory storage"""
 

@@ -22,8 +22,11 @@ async def lifespan(app: FastAPI):
     app_logger.info("🗄️ Initializing database tables...")
     Base.metadata.create_all(bind=engine)
     from sqlalchemy import text
+
     with engine.begin() as conn:
-        conn.execute(text("ALTER TABLE tickets ADD COLUMN IF NOT EXISTS action VARCHAR"))
+        conn.execute(
+            text("ALTER TABLE tickets ADD COLUMN IF NOT EXISTS action VARCHAR")
+        )
         conn.execute(text("ALTER TABLE tickets ADD COLUMN IF NOT EXISTS response TEXT"))
 
     # Initialize knowledge base with support documents
@@ -33,6 +36,7 @@ async def lifespan(app: FastAPI):
     # Preload ML model to prevent cold-starts on first request
     app_logger.info("🧠 Spawning background thread to warmup AI Model...")
     from app.core.qdrant_client import get_encoder
+
     threading.Thread(target=get_encoder, daemon=True).start()
 
     app_logger.info("✅ System ready!")
