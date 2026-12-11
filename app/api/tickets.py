@@ -1,13 +1,14 @@
-from fastapi import APIRouter, Depends, BackgroundTasks
-from sqlalchemy.orm import Session
 import time
 
+from fastapi import APIRouter, BackgroundTasks, Depends
+from sqlalchemy.orm import Session
+
+from app.core.deps import get_current_user
+from app.core.logger import app_logger
 from app.db.deps import get_db
+from app.graphs.ticket_flow import ticket_graph
 from app.models.ticket import Ticket
 from app.schemas.ticket import TicketCreate
-from app.core.deps import get_current_user
-from app.graphs.ticket_flow import ticket_graph
-from app.core.logger import app_logger
 
 router = APIRouter(prefix="/tickets", tags=["tickets"])
 

@@ -1,8 +1,9 @@
-from app.core.llm import client
-from app.agents.retriever import retrieve_context
-from app.core.tools import execute_tool
-from app.core.logger import app_logger
 import json
+
+from app.agents.retriever import retrieve_context
+from app.core.llm import client
+from app.core.logger import app_logger
+from app.core.tools import execute_tool
 
 SYSTEM_PROMPT = """\
 You are a customer support agent. You MUST ONLY use information from:\
@@ -22,9 +23,9 @@ Rules you MUST follow:\
 
 def generate_response(
     ticket_text: str,
-    analysis: dict = None,
-    tool_results: list = None,
-    context: str = None,
+    analysis: dict | None = None,
+    tool_results: list | None = None,
+    context: str | None = None,
 ) -> str:
     if context is None:
         try:

@@ -1,5 +1,5 @@
-from app.core.llm import client
 from app.agents.retriever import retrieve_context
+from app.core.llm import client
 
 SYSTEM_PROMPT = """
 You are a support ticket analyzer with access to knowledge base context.

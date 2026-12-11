@@ -2,9 +2,9 @@
 Planning agent that breaks down complex tasks into steps
 """
 
-from app.core.llm import client
-from typing import List, Dict
 import json
+
+from app.core.llm import client
 
 SYSTEM_PROMPT = """
 You are a planning agent for customer support.
@@ -82,7 +82,7 @@ def should_use_tools(plan: dict) -> bool:
     return False
 
 
-def get_next_step(plan: dict, completed_steps: List[int]) -> Dict | None:
+def get_next_step(plan: dict, completed_steps: list[int]) -> dict | None:
     """
     Get the next step to execute from the plan
 

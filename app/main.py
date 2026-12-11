@@ -1,15 +1,17 @@
+import os
+import threading
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-import os
+from fastapi.staticfiles import StaticFiles
+
 from app.api.auth import router as auth_router
 from app.api.tickets import router as ticket_router
 from app.core.init_kb import initialize_knowledge_base
-from contextlib import asynccontextmanager
 from app.core.logger import app_logger
-from app.db.session import engine, Base
-import threading
+from app.db.session import Base, engine
 
 
 @asynccontextmanager

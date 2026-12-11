@@ -2,8 +2,9 @@
 Tool definitions for agent function calling
 """
 
-from typing import List, Dict, Any
 import json
+from typing import Any
+
 from app.core.qdrant_client import search_knowledge_base
 
 # Global registry of tool definitions
@@ -131,7 +132,7 @@ def check_account_status(user_email: str) -> str:
     )
 
 
-def execute_tool(tool_name: str, arguments: Dict[str, Any]) -> str:
+def execute_tool(tool_name: str, arguments: dict[str, Any]) -> str:
     """Execute a registered tool by name with given arguments"""
     tool_map = {
         "search_knowledge": search_knowledge,
@@ -148,9 +149,9 @@ def execute_tool(tool_name: str, arguments: Dict[str, Any]) -> str:
         result = tool_map[tool_name](**arguments)
         return result
     except Exception as e:
-        return f"Error executing tool '{tool_name}': {str(e)}"
+        return f"Error executing tool '{tool_name}': {e!s}"
 
 
-def get_tool_definitions() -> List[Dict]:
+def get_tool_definitions() -> list[dict]:
     """Return list of all registered tool schemas for LLM function calling"""
     return TOOLS

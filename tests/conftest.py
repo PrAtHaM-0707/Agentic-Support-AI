@@ -1,16 +1,17 @@
+import os
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
-import os
 
 # Set dummy environment variables for tests BEFORE importing app modules
 os.environ["JWT_SECRET_KEY"] = "super-secret-test-key-for-testing"
 
-from app.main import app
-from app.db.session import Base
 from app.db.deps import get_db
+from app.db.session import Base
+from app.main import app
 
 # Setup In-Memory SQLite database for testing
 SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"

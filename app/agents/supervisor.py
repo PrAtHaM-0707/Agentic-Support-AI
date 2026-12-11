@@ -2,9 +2,9 @@
 Supervisor agent for orchestrating multiple agents and workflows
 """
 
-from app.core.llm import client
-from typing import Dict
 import json
+
+from app.core.llm import client
 
 SYSTEM_PROMPT = """
 You are a strict supervisor agent coordinating customer support workflows.
@@ -30,7 +30,7 @@ Return ONLY valid JSON:
 """
 
 
-def supervise_workflow(ticket: str, analysis: dict, plan: dict = None) -> Dict:
+def supervise_workflow(ticket: str, analysis: dict, plan: dict | None = None) -> dict:
     """
     Decide the best workflow route for this ticket.
     """
@@ -62,13 +62,13 @@ Be conservative: escalate when uncertain or high risk.
     except Exception as e:
         return {
             "workflow": "human_escalation",
-            "reasoning": f"Supervisor failed to decide due to error: {str(e)}",
+            "reasoning": f"Supervisor failed to decide due to error: {e!s}",
             "requires_iteration": False,
             "confidence": 0.0,
         }
 
 
-def validate_and_reflect(original_ticket: str, response: str, evaluation: dict) -> Dict:
+def validate_and_reflect(original_ticket: str, response: str, evaluation: dict) -> dict:
     """
     Reflect on the final response quality and decide next step.
     """
@@ -127,7 +127,7 @@ Return ONLY JSON:
         }
 
 
-def should_escalate(ticket: str, analysis: dict, attempts: int = 0) -> Dict:
+def should_escalate(ticket: str, analysis: dict, attempts: int = 0) -> dict:
     """
     Decide if the ticket should be escalated to human.
     """

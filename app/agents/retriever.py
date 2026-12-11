@@ -1,5 +1,5 @@
+
 from app.core.qdrant_client import search_knowledge_base
-from typing import List, Dict
 
 
 def retrieve_context(query: str, top_k: int = 3) -> str:
@@ -34,7 +34,7 @@ def retrieve_context(query: str, top_k: int = 3) -> str:
     return context.strip()
 
 
-def get_relevant_docs(query: str) -> List[Dict]:
+def get_relevant_docs(query: str) -> list[dict]:
     """
     Get raw relevant documents without formatting
 

@@ -2,8 +2,8 @@
 Initialize and populate knowledge base with support documents
 """
 
-from app.core.qdrant_client import add_documents, get_collection_stats
 from app.core.logger import app_logger
+from app.core.qdrant_client import add_documents, get_collection_stats
 
 # Support knowledge base documents
 SUPPORT_DOCUMENTS = [

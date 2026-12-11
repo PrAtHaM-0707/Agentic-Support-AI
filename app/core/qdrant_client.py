@@ -1,10 +1,9 @@
-from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, VectorParams, PointStruct
-from sentence_transformers import SentenceTransformer
-from typing import List, Dict
-import uuid
 import os
+import uuid
+
 from dotenv import load_dotenv
+from qdrant_client import QdrantClient
+from qdrant_client.models import Distance, PointStruct, VectorParams
 
 load_dotenv()
 
@@ -43,7 +42,7 @@ def init_collection():
         )
 
 
-def add_documents(documents: List[Dict[str, str]]):
+def add_documents(documents: list[dict[str, str]]):
     """
     Add documents to the vector database
 
@@ -72,7 +71,7 @@ def add_documents(documents: List[Dict[str, str]]):
     return len(points)
 
 
-def search_knowledge_base(query: str, limit: int = 3) -> List[Dict]:
+def search_knowledge_base(query: str, limit: int = 3) -> list[dict]:
     """
     Search the knowledge base with semantic similarity
 

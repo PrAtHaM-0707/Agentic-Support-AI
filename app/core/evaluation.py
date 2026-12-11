@@ -2,13 +2,13 @@
 Evaluation and guardrails for agent responses
 """
 
-from app.core.llm import client
-from typing import Dict, List
 import json
 import re
 
+from app.core.llm import client
 
-def evaluate_response_quality(ticket: str, response: str, analysis: dict) -> Dict:
+
+def evaluate_response_quality(ticket: str, response: str, analysis: dict) -> dict:
     prompt = f"""
 Evaluate this customer support response carefully:
 TICKET: {ticket}
@@ -56,7 +56,7 @@ Return JSON only:
     return eval_result
 
 
-def check_guardrails(response: str, ticket: str) -> Dict:
+def check_guardrails(response: str, ticket: str) -> dict:
     issues = []
 
     response_lower = response.lower()
@@ -145,7 +145,7 @@ def check_guardrails(response: str, ticket: str) -> Dict:
     }
 
 
-def validate_tool_usage(tool_name: str, arguments: dict) -> Dict:
+def validate_tool_usage(tool_name: str, arguments: dict) -> dict:
     issues = []
     valid_tools = [
         "search_knowledge",
@@ -174,8 +174,8 @@ def validate_tool_usage(tool_name: str, arguments: dict) -> Dict:
 
 
 def evaluation(
-    ticket: str, response: str, analysis: dict, tools_used: List[str] = None
-) -> Dict:
+    ticket: str, response: str, analysis: dict, tools_used: list[str] | None = None
+) -> dict:
     quality = evaluate_response_quality(ticket, response, analysis)
     guardrails = check_guardrails(response, ticket)
 

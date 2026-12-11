@@ -2,7 +2,6 @@
 LangChain integration for conversation memory and chains
 """
 
-from typing import Dict, List
 
 
 class TicketMemoryManager:
@@ -11,7 +10,7 @@ class TicketMemoryManager:
     def __init__(self):
         self.memories = {}
 
-    def get_memory(self, ticket_id: int) -> List[Dict]:
+    def get_memory(self, ticket_id: int) -> list[dict]:
         """Get or create memory for a ticket"""
         if ticket_id not in self.memories:
             self.memories[ticket_id] = []
@@ -23,7 +22,7 @@ class TicketMemoryManager:
         memory.append({"role": "user", "content": user_message, "timestamp": None})
         memory.append({"role": "assistant", "content": ai_response, "timestamp": None})
 
-    def get_history(self, ticket_id: int) -> List[Dict]:
+    def get_history(self, ticket_id: int) -> list[dict]:
         """Get conversation history for a ticket"""
         return self.get_memory(ticket_id)
 
@@ -37,7 +36,7 @@ class TicketMemoryManager:
 memory_manager = TicketMemoryManager()
 
 
-def get_ticket_memory(ticket_id: int) -> List[Dict]:
+def get_ticket_memory(ticket_id: int) -> list[dict]:
     """Get memory for a specific ticket"""
     return memory_manager.get_memory(ticket_id)
 
