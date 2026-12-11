@@ -113,26 +113,29 @@ export default function DashboardPage() {
           ],
         }));
 
+        const newChat: ChatThread = {
+          id: `chat-${Date.now()}`,
+          title: "New Support Ticket",
+          updatedAt: "Just now",
+          messages: [],
+        };
+
         if (mapped.length > 0) {
           setAllChats((prev) => {
             const unsaved = prev.filter((c) => c.messages.length === 0);
             const existingIds = new Set(mapped.map((m) => m.id));
             const uniqueUnsaved = unsaved.filter((u) => !existingIds.has(u.id));
-            return [...uniqueUnsaved, ...mapped];
+            return uniqueUnsaved.length > 0
+              ? [...uniqueUnsaved, ...mapped]
+              : [newChat, ...mapped];
           });
-          setActiveChatId((prevId) => prevId ?? mapped[0].id);
+          setActiveChatId(newChat.id);
           setHasMoreChats(res.has_more);
         } else {
           setAllChats((prev) => {
             if (prev.length > 0) return prev;
-            const initialChat: ChatThread = {
-              id: `chat-${Date.now()}`,
-              title: "New Support Ticket",
-              updatedAt: "Just now",
-              messages: [],
-            };
-            setActiveChatId(initialChat.id);
-            return [initialChat];
+            setActiveChatId(newChat.id);
+            return [newChat];
           });
         }
       } catch (err) {
